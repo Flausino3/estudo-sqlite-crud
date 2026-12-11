@@ -17,5 +17,10 @@
   "bugs": {
     "url": "https://github.com/Flausino3/estudo-sqlite-crud/issues"
   },
-  "homepage": "https://github.com/Flausino3/estudo-sqlite-crud#readme"
+  "homepage": "https://github.com/Flausino3/estudo-sqlite-crud#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "sequelize": "^6.37.8",
+    "sqlite3": "^6.0.1"
+  }
 }
