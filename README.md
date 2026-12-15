@@ -12,3 +12,22 @@ Praticar persistência de dados com ORM, implementando as operações básicas (
 - Express
 - Sequelize (ORM)
 - SQLite
+
+## Rotas
+
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| POST | /api/users | cadastra |
+| GET | /api/users | lista |
+| GET | /api/users/:id | busca um |
+| PUT | /api/users/:id | atualiza |
+| DELETE | /api/users/:id | remove |
+
+## Como rodar
+
+```bash
+git clone https://github.com/SEU-USUARIO/estudo-sqlite-crud.git
+cd estudo-sqlite-crud
+npm install
+npm run dev
+```
