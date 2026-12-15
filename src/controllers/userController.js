@@ -31,3 +31,14 @@ exports.getUsersById = async (req, res) => {
   res.json(user);
 };
 
+exports.updateUser = async (req, res) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
+
+  try {
+    await user.update(req.body);
+    res.json(user);
+  } catch (err) {
+    res.status(400).json({ erro: err.message });
+  }
+};
