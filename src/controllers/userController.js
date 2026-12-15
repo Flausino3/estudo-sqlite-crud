@@ -31,6 +31,8 @@ exports.getUsersById = async (req, res) => {
   res.json(user);
 };
 
+// atualizar usuário
+
 exports.updateUser = async (req, res) => {
   const user = await User.findByPk(req.params.id);
   if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
@@ -41,4 +43,14 @@ exports.updateUser = async (req, res) => {
   } catch (err) {
     res.status(400).json({ erro: err.message });
   }
+};
+
+// deletar usuário
+
+exports.deleteUser = async (req, res) => {
+  const user = await User.findByPk(req.params.id);
+  if (!user) return res.status(404).json({ error: "Usuário não encontrado" });
+
+  await user.destroy();
+  res.json({ message: "usuário deletado" });
 };
