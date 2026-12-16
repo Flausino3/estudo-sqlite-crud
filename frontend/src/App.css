@@ -31,19 +31,16 @@
   background: linear-gradient(135deg, #0b3d2e, #145a3f);
   color: white;
   cursor: pointer;
-  
-  
 }
 
 form button:hover {
-  opacity: 0.9;
+  opacity: 0.8;
 }
-
 
 .user-list {
   display: flex;
   flex-direction: column;
-  gap: 0.8;
+  gap: 0.6rem;
   color: white;
   font-size: 1rem;
 }

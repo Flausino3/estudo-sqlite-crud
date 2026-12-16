@@ -1,0 +1,41 @@
+.user-card{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background-color: white;
+    border-radius: 0.8rem;
+}
+
+.user-avatar{
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.card-info{
+    
+    color: black;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.card-actions{
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;   
+}
+
+.card-actions button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  background: #145a3f;
+  cursor: pointer;
+}
+
+.card-actions button:hover{
+    opacity: 0.8;
+}
