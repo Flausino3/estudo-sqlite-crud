@@ -3,14 +3,12 @@ import UserCard from "./components/UserCard";
 import { use, useState } from "react";
 
 function App() {
-  const [name, setName] = useState("felipe");
-  const [email, setEmail] = useState("felipe@email.com");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [users, setUsers] = useState([]);
 
   function handleSubmit(event) {
     event.preventDefault();
-
-    console.log(users);
 
     const newUser = {
       id: Date.now(),
@@ -19,6 +17,10 @@ function App() {
     };
 
     setUsers([...users, newUser]);
+  }
+
+  function handleDelete(id){
+    setUsers(users.filter((user)=> user.id !== id));
   }
 
   return (
@@ -44,8 +46,7 @@ function App() {
 
       <div className="user-list">
         {users.map ((user)=> (
-          <UserCard key={user.id} user={user}/>
-
+          <UserCard key={user.id} user={user} onDelete={handleDelete} />
         ))}
         
       </div>
