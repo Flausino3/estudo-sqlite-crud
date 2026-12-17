@@ -1,11 +1,26 @@
 import "./App.css";
 import UserCard from "./components/UserCard";
-import { use, useState } from "react";
+import { useEffect, useState } from "react";
+import api from "./services/api";
 
 function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+  async function loadUsers() {
+    try {
+      const response = await api.get("/users");
+      setUsers(response.data);
+    } catch (error) {
+      console.error("Erro ao buscar usuários:", error);
+    }
+  }
+
+  loadUsers();
+}, []);
+
 
   function handleSubmit(event) {
     event.preventDefault();
