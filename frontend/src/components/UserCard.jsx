@@ -3,15 +3,13 @@ import "./UserCard.css";
 function UserCard({ user, onDelete }) {
   return (
     <div className="user-card">
-      <img
-        className="user-avatar"
-        src={`https://robohash.org/${user.id}`}
-        alt={user.name}
-      />
+      <div className="user-image">
+        {user.name.charAt(0).toUpperCase()}
+      </div>
 
       <div className="card-info">
-        <p>Nome: {user.name}</p>
-        <p>Email: {user.email}</p>
+        <p><strong>Nome:</strong> {user.name}</p>
+        <p><strong>Email:</strong> {user.email}</p>
       </div>
 
       <div className="card-actions">
