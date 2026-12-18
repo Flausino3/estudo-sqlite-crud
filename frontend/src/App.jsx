@@ -7,20 +7,20 @@ function App() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [users, setUsers] = useState([]);
+  const [abaAtiva, setAbaAtiva] = useState("cadastro");
 
   useEffect(() => {
-  async function loadUsers() {
-    try {
-      const response = await api.get("/users");
-      setUsers(response.data);
-    } catch (error) {
-      console.error("Erro ao buscar usuários:", error);
+    async function loadUsers() {
+      try {
+        const response = await api.get("/users");
+        setUsers(response.data);
+      } catch (error) {
+        console.error("Erro ao buscar usuários:", error);
+      }
     }
-  }
 
-  loadUsers();
-}, []);
-
+    loadUsers();
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -34,37 +34,65 @@ function App() {
     setUsers([...users, newUser]);
   }
 
-  function handleDelete(id){
-    setUsers(users.filter((user)=> user.id !== id));
+  function handleDelete(id) {
+    setUsers(users.filter((user) => user.id !== id));
   }
 
   return (
-    <div className="app">
-      <h1>Cadastro de usuários</h1>
-      <h3>Preencha os dados para adicionar um novo usuário</h3>
+    <div className="layout">
+      <aside className="sidebar">
+        <h2 className="sidebar-title">Menu</h2>
+        <nav className="sidebar-nav">
+          <button
+            className={abaAtiva === "cadastro" ? "active" : ""}
+            onClick={() => setAbaAtiva("cadastro")}
+          >
+            Cadastrar usuário
+          </button>
+          <button
+            className={abaAtiva === "lista" ? "active" : ""}
+            onClick={() => setAbaAtiva("lista")}
+          >
+            Consultar usuários
+          </button>
+        </nav>
+      </aside>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Nome"
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
+      <div className="app">
+        {abaAtiva === "cadastro" && (
+          <>
+            <h1>Cadastro de usuários</h1>
+            <h3>Preencha os dados para adicionar um novo usuário</h3>
+            <form onSubmit={handleSubmit}>
+              <input
+                placeholder="Nome"
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
 
-        <input
-          placeholder="Email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <button type="submit">Cadastrar</button>
-      </form>
+              <input
+                placeholder="Email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+              <button type="submit">Cadastrar</button>
+            </form>
+          </>
+        )}
 
-      <div className="user-list">
-        {users.map ((user)=> (
-          <UserCard key={user.id} user={user} onDelete={handleDelete} />
-        ))}
-        
+        {abaAtiva === "lista" && (
+          <>
+            <h1>Usuários cadastrados</h1>
+            <h3>Visualize, edite ou exclua os usuários registrados</h3>
+            <div className="user-list">
+              {users.map((user) => (
+                <UserCard key={user.id} user={user} onDelete={handleDelete} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

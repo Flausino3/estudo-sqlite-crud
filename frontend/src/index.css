@@ -9,5 +9,5 @@ body{
   min-height: 100vh;
   color: #111827;
   background-color: #f9fafb;
-  border-left: 220px solid #132a21;
+  width: 100%;
 }
