@@ -37,8 +37,13 @@ function App() {
     }
   }
 
-  function handleDelete(id) {
-    setUsers(users.filter((user) => user.id !== id));
+  async function handleDelete(id) {
+    try {
+      const response = await api.delete(`/users/${id}`);
+      setUsers((prev) => prev.filter((user) => user.id !== id));
+    } catch (error) {
+      console.error("Erro ao remover usuário:", error);
+    }
   }
 
   return (
