@@ -41,6 +41,7 @@ function App() {
   return (
     <div className="app">
       <h1>Cadastro de usuários</h1>
+      <h3>Preencha os dados para adicionar um novo usuário</h3>
 
       <form onSubmit={handleSubmit}>
         <input

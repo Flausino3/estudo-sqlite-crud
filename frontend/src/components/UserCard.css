@@ -5,6 +5,7 @@
     padding: 1rem 1.25rem;
     background-color: white;
     border-radius: 0.8rem;
+    border: 1px solid #e5e7eb;
 }
 
 .user-image{
