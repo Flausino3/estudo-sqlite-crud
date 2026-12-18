@@ -42,28 +42,30 @@
   font-weight: 600;
 }
 
-.app{
+.app {
+  width: 100%;
   max-width: 600px;
   margin: 0 auto;
   padding: 3rem 1rem;
 }
 
-.app h1{
+.app h1 {
   text-align: left;
   margin-bottom: 0.4rem;
   color: #132a21;
   font-weight: 700;
 }
 
-.app h3{
+.app h3 {
   text-align: left;
   margin-bottom: 1.5rem;
   color: #6b7280;
   font-size: 0.95rem;
   font-weight: 400;
+  border-bottom: 1px solid #e5e7eb; padding-bottom: 12px;
 }
 
-.app form{
+.app form {
   display: flex;
   border: 1px solid #e5e7eb;
   flex-direction: column;
@@ -74,7 +76,8 @@
   margin-bottom: 2rem;
 }
 
-.app form input, form button {
+.app form input,
+form button {
   padding: 0.8rem;
   border-radius: 0.7rem;
   font-size: 1rem;
@@ -107,4 +110,3 @@ form button:hover {
   display: flex;
   min-height: 100vh;
 }
-

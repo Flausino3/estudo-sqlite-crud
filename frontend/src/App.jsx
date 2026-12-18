@@ -10,6 +10,7 @@ function App() {
   const [abaAtiva, setAbaAtiva] = useState("cadastro");
 
   useEffect(() => {
+    if (abaAtiva !== "lista") return;
     async function loadUsers() {
       try {
         const response = await api.get("/users");
@@ -20,18 +21,20 @@ function App() {
     }
 
     loadUsers();
-  }, []);
+  }, [abaAtiva]);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const newUser = {
-      id: Date.now(),
-      name,
-      email,
-    };
+    try {
+      const response = await api.post("/users", { name, email });
 
-    setUsers([...users, newUser]);
+      setUsers((prev) => [...prev, response.data]);
+      setName("");
+      setEmail("");
+    } catch (error) {
+      console.error("Erro ao cadastrar usuário:", error);
+    }
   }
 
   function handleDelete(id) {
