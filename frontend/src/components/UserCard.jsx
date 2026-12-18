@@ -1,6 +1,6 @@
 import "./UserCard.css";
 
-function UserCard({ user, onDelete }) {
+function UserCard({ user, onDelete, onEdit }) {
   return (
     <div className="user-card">
       <div className="user-image">
@@ -13,7 +13,7 @@ function UserCard({ user, onDelete }) {
       </div>
 
       <div className="card-actions">
-        <button type="button">Editar</button>
+        <button type="button" onClick={()=> onEdit(user.id)}>Editar</button>
         <button type="button" onClick={() => onDelete(user.id)}>Excluir</button>
       </div>
 

@@ -46,6 +46,27 @@ function App() {
     }
   }
 
+  async function handleEdit(id) {
+    const user = users.find((u) => u.id === id);
+    if (!user) return;
+    const newName = prompt("Novo nome:", user.name);
+    if (newName === null) return;
+
+    const newEmail = prompt("Novo email:", user.email);
+    if (newEmail === null) return;
+
+    try {
+      const response = await api.put(`/users/${id}`, {
+        name: newName,
+        email: newEmail,
+      })
+      setUsers((prev) => prev.map((item)=> (item.id===id ? response.data : item)));
+      
+    } catch (error) {
+      console.error("Erro ao editar usuário:", error);
+    }
+  }
+
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -96,7 +117,7 @@ function App() {
             <h3>Visualize, edite ou exclua os usuários registrados</h3>
             <div className="user-list">
               {users.map((user) => (
-                <UserCard key={user.id} user={user} onDelete={handleDelete} />
+                <UserCard key={user.id} user={user} onDelete={handleDelete} onEdit={handleEdit} />
               ))}
             </div>
           </>
